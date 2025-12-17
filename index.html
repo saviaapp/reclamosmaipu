@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b4f7f" />
+  <title>Relevamientos Muni · Interno</title>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="logo.png" type="image/png" />
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Relevamientos: GPS + datos completos + PDF descargable." />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.png" alt="Municipalidad" class="brand-logo">
+      <div class="brand-txt">
+        <div class="brand-title">Relevamientos</div>
+        <div class="brand-sub">Uso interno · App demo</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button id="btnInstall" class="btn ghost" hidden>Instalar</button>
+      <button id="btnLogout" class="btn ghost" hidden>Salir</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- LOGIN -->
+    <section id="screenLogin" class="card hero">
+      <div class="hero-left">
+        <div class="pill">GPS automático · Datos completos · PDF</div>
+        <h1>Reportá novedades de la calle en segundos</h1>
+        <p class="muted">
+          Guarda cada reporte con <b>zona</b>, <b>dirección</b>, <b>ubicación</b> y <b>fecha</b>.
+          Luego podés <b>descargar un PDF</b> listo para enviar.
+        </p>
+
+        <div class="hero-actions">
+          <button id="btnLogin" class="btn primary">
+            <span class="dot"></span> Ingresar con Google
+          </button>
+          <div class="tiny muted">
+            Tip: para GPS, abrila con Internet y ubicación activada.
+          </div>
+        </div>
+
+        <div class="mini-grid">
+          <div class="mini">
+            <div class="mini-ico">📍</div>
+            <div>
+              <div class="mini-title">Ubicación exacta</div>
+              <div class="mini-sub">Lat/Long automático</div>
+            </div>
+          </div>
+          <div class="mini">
+            <div class="mini-ico">🧾</div>
+            <div>
+              <div class="mini-title">PDF listo</div>
+              <div class="mini-sub">Con logo y datos</div>
+            </div>
+          </div>
+          <div class="mini">
+            <div class="mini-ico">✅</div>
+            <div>
+              <div class="mini-title">Estado y seguimiento</div>
+              <div class="mini-sub">NUEVO / DERIVADO / RESUELTO</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="phone">
+          <div class="phone-top">
+            <span class="badge">Muni</span>
+            <span class="badge soft">Relevamientos</span>
+          </div>
+          <div class="phone-body">
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+            <div class="skeleton small"></div>
+            <div class="chiprow">
+              <span class="chip">Alumbrado</span>
+              <span class="chip">Bache</span>
+              <span class="chip">Basura</span>
+            </div>
+            <div class="skeleton"></div>
+            <div class="skeleton small"></div>
+            <div class="cta">Enviar reporte</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APP -->
+    <section id="screenApp" class="grid" hidden>
+
+      <!-- FORM -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Nuevo reporte</h2>
+            <p class="muted" id="whoami">—</p>
+          </div>
+          <div class="statusbar">
+            <span id="netState" class="net ok">Online</span>
+          </div>
+        </div>
+
+        <div class="form">
+
+          <div class="row">
+            <div class="field">
+              <label>Distrito</label>
+              <select id="distrito">
+                <option value="">Elegir...</option>
+                <option>Luzuriaga</option>
+                <option>Gutiérrez</option>
+                <option>Coquimbito</option>
+                <option>Maipú Centro</option>
+                <option>Rodeo del Medio</option>
+                <option>Fray Luis Beltrán</option>
+                <option>San Roque</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Zona / sector</label>
+              <input id="zona" type="text" placeholder="Ej: Plaza, Ruta, Parque, Barrio..." />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label>Barrio / zona (detalle)</label>
+              <input id="barrio" type="text" placeholder="Ej: Barrio X / Manzana / Sector..." />
+            </div>
+
+            <div class="field">
+              <label>Calle</label>
+              <input id="calle" type="text" placeholder="Ej: Mitre, Ozamis..." />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label>Altura / referencia</label>
+              <input id="altura" type="text" placeholder="Ej: 123 / frente a escuela..." />
+            </div>
+
+            <div class="field">
+              <label>Entre calles (opcional)</label>
+              <input id="entre" type="text" placeholder="Ej: Entre A y B" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label>Tipo de problema (obligatorio)</label>
+              <select id="tipo" required>
+                <option value="">Elegir...</option>
+                <option>Alumbrado</option>
+                <option>Baches</option>
+                <option>Basura / microbasural</option>
+                <option>Árboles / poda</option>
+                <option>Plazas / espacios verdes</option>
+                <option>Agua / pérdidas</option>
+                <option>Señalización</option>
+                <option>Otros</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Prioridad</label>
+              <select id="prioridad">
+                <option>Media</option>
+                <option>Alta</option>
+                <option>Baja</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label>Origen del aviso</label>
+              <select id="origen">
+                <option>Detectado por recorrido</option>
+                <option>Reclamo de vecino</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Estado</label>
+              <select id="estado">
+                <option>NUEVO</option>
+                <option>DERIVADO</option>
+                <option>EN EJECUCION</option>
+                <option>RESUELTO</option>
+                <option>NO PROCEDE</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Descripción</label>
+            <textarea id="descripcion" rows="3" placeholder="Ej: luminaria apagada, bache profundo, microbasural..." ></textarea>
+          </div>
+
+          <!-- FOTO OPCIONAL SOLO PARA PDF (NO SE SUBE A FIREBASE) -->
+          <div class="field">
+            <label>Foto (opcional · solo para incluir en PDF)</label>
+            <input id="fotoLocal" type="file" accept="image/*" capture="environment" />
+            <div class="tiny muted">
+              Esta foto no se sube a la nube. Solo se usa si descargás el PDF.
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Ubicación (GPS)</label>
+            <div class="gps">
+              <button id="btnGPS" class="btn soft" type="button">Tomar ubicación</button>
+              <div class="gpsmeta">
+                <div class="tiny"><b>Lat:</b> <span id="lat">—</span></div>
+                <div class="tiny"><b>Lon:</b> <span id="lon">—</span></div>
+              </div>
+            </div>
+            <div class="tiny muted" id="gpsHint">Tip: activá ubicación y permití acceso al navegador.</div>
+          </div>
+
+          <div class="actions">
+            <button id="btnSend" class="btn primary" type="button">Enviar reporte</button>
+            <button id="btnClear" class="btn ghost" type="button">Limpiar</button>
+          </div>
+
+          <div id="msg" class="msg" hidden></div>
+        </div>
+      </section>
+
+      <!-- LISTA -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Mis reportes</h2>
+            <p class="muted">Últimos 50 · tocá uno para ver/editar y descargar PDF</p>
+          </div>
+
+          <div class="filters">
+            <select id="fEstado" class="miniSel">
+              <option value="">Todos</option>
+              <option>NUEVO</option>
+              <option>DERIVADO</option>
+              <option>EN EJECUCION</option>
+              <option>RESUELTO</option>
+              <option>NO PROCEDE</option>
+            </select>
+            <button id="btnRefresh" class="btn soft" type="button">Actualizar</button>
+          </div>
+        </div>
+
+        <div id="list" class="list"></div>
+
+        <!-- MODAL -->
+        <div id="modal" class="modal" hidden>
+          <div class="modal-card">
+            <div class="modal-head">
+              <div>
+                <div class="modal-title">Detalle del reporte</div>
+                <div class="tiny muted" id="mSub">—</div>
+              </div>
+              <button id="mClose" class="btn ghost">Cerrar</button>
+            </div>
+
+            <div class="modal-body">
+              <div class="kv">
+                <div><span class="k">Tipo</span> <span class="v" id="mTipo">—</span></div>
+                <div><span class="k">Prioridad</span> <span class="v" id="mPri">—</span></div>
+                <div><span class="k">Distrito</span> <span class="v" id="mDis">—</span></div>
+              </div>
+
+              <div class="field">
+                <label>Estado</label>
+                <select id="mEstado">
+                  <option>NUEVO</option>
+                  <option>DERIVADO</option>
+                  <option>EN EJECUCION</option>
+                  <option>RESUELTO</option>
+                  <option>NO PROCEDE</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Comentario de gestión</label>
+                <textarea id="mCom" rows="3" placeholder="Ej: derivado a Alumbrado, se notificó cuadrilla..."></textarea>
+              </div>
+
+              <div class="modal-actions">
+                <a id="mMaps" class="btn soft" target="_blank" rel="noreferrer">Ver en Maps</a>
+                <button id="mPdf" class="btn soft" type="button">Descargar PDF</button>
+                <button id="mSave" class="btn primary" type="button">Guardar cambios</button>
+              </div>
+
+              <div id="mMsg" class="msg" hidden></div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="tiny muted">Municipalidad · Relevamientos · Firestore + PDF (sin Storage)</div>
+  </footer>
+
+ <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
